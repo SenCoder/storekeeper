@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { PageContainer } from '@ant-design/pro-layout';
 import { ProTable } from '@ant-design/pro-components';
 import { Button, Modal, Form, Input, InputNumber, message, Popconfirm, Tag, Drawer, Descriptions, Timeline, Image, Space, Select, Typography } from 'antd';
-import { PlusOutlined, EditOutlined, CloudDownloadOutlined, MinusCircleOutlined } from '@ant-design/icons';
+import { PlusOutlined, EditOutlined, CloudDownloadOutlined, MinusCircleOutlined, QrcodeOutlined } from '@ant-design/icons';
+import { QRCodeSVG } from 'qrcode.react';
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
 import {
   getItems,
@@ -26,6 +27,7 @@ export default function ItemsPage() {
   const [warehouses, setWarehouses] = useState<API.Warehouse[]>([]);
   const [attributes, setAttributes] = useState<Array<{ key: string; value: string }>>([]);
   const [detailMode, setDetailMode] = useState<'view' | 'edit'>('view');
+  const [qrOpen, setQrOpen] = useState(false);
 
   useEffect(() => {
     loadWarehouses();
@@ -393,32 +395,37 @@ export default function ItemsPage() {
             <Button type="primary" onClick={handleSave}>保存</Button>
           </Space>
         ) : (
-          <Button type="primary" icon={<EditOutlined />} onClick={() => {
-            const attrs: Array<{ key: string; value: string }> = [];
-            if (currentItem?.attributes) {
-              try {
-                const parsed = JSON.parse(currentItem.attributes);
-                for (const a of parsed) {
-                  attrs.push({ key: Object.keys(a)[0], value: Object.values(a)[0] });
-                }
-              } catch { /* ignore */ }
-            }
-            setAttributes(attrs);
-            form.setFieldsValue({
-              warehouse_id: currentItem?.warehouse_id,
-              name: currentItem?.name,
-              code: currentItem?.code,
-              quantity: currentItem?.quantity,
-              weight: currentItem?.weight,
-              length: currentItem?.length,
-              width: currentItem?.width,
-              height: currentItem?.height,
-              image_urls: currentItem?.image_urls,
-            });
-            setDetailMode('edit');
-          }}>
-            编辑
-          </Button>
+          <Space>
+            <Button icon={<QrcodeOutlined />} onClick={() => setQrOpen(true)}>
+              二维码
+            </Button>
+            <Button type="primary" icon={<EditOutlined />} onClick={() => {
+              const attrs: Array<{ key: string; value: string }> = [];
+              if (currentItem?.attributes) {
+                try {
+                  const parsed = JSON.parse(currentItem.attributes);
+                  for (const a of parsed) {
+                    attrs.push({ key: Object.keys(a)[0], value: Object.values(a)[0] });
+                  }
+                } catch { /* ignore */ }
+              }
+              setAttributes(attrs);
+              form.setFieldsValue({
+                warehouse_id: currentItem?.warehouse_id,
+                name: currentItem?.name,
+                code: currentItem?.code,
+                quantity: currentItem?.quantity,
+                weight: currentItem?.weight,
+                length: currentItem?.length,
+                width: currentItem?.width,
+                height: currentItem?.height,
+                image_urls: currentItem?.image_urls,
+              });
+              setDetailMode('edit');
+            }}>
+              编辑
+            </Button>
+          </Space>
         )}
       >
         {currentItem && detailMode === 'view' && (
@@ -570,6 +577,40 @@ export default function ItemsPage() {
           </Form>
         )}
       </Drawer>
+
+      {/* QR Code Modal */}
+      <Modal
+        title="物品二维码"
+        open={qrOpen}
+        onCancel={() => setQrOpen(false)}
+        footer={null}
+        width={360}
+      >
+        {currentItem && (
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '20px 0' }}>
+            <QRCodeSVG
+              value={JSON.stringify({
+                type: 'storekeeper_item',
+                id: currentItem.id,
+                name: currentItem.name,
+                code: currentItem.code || '',
+                quantity: currentItem.quantity,
+                status: currentItem.status,
+              })}
+              size={240}
+              bgColor="#ffffff"
+              fgColor="#1677ff"
+              level="M"
+            />
+            <div style={{ marginTop: 16, color: '#666', fontSize: 14, textAlign: 'center' }}>
+              {currentItem.name}
+            </div>
+            <div style={{ marginTop: 4, color: '#999', fontSize: 12 }}>
+              扫码查看物品详情
+            </div>
+          </div>
+        )}
+      </Modal>
     </PageContainer>
   );
 }

@@ -34,7 +34,7 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
       setState(() {
         _item = res['data'];
         _logs = logs;
-        _quantity = res['data']['quantity'] ?? 0;
+        _quantity = (res['data']['quantity'] as num?)?.toInt() ?? 0;
       });
     } catch (e) {
       if (mounted) {
@@ -271,44 +271,13 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
             ],
           ),
           const SizedBox(height: 16),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              GestureDetector(
-                onTap: _quantity > 0 ? _decrementQty : null,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: _quantity > 0 ? const Color(0xFFEEF0E8) : Colors.grey[200],
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.remove, color: Color(0xFF006838), size: 20),
-                ),
-              ),
-              Column(
-                children: [
-                  Text(
-                    '$_quantity',
-                    style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Color(0xFF006838)),
-                  ),
-                  Text('当前数量', style: TextStyle(fontSize: 12, color: Colors.grey[500])),
-                ],
-              ),
-              GestureDetector(
-                onTap: _incrementQty,
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF006838),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(Icons.add, color: Colors.white, size: 20),
-                ),
-              ),
-            ],
+          Text(
+            '数量: $_quantity',
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Color(0xFF006838)),
+            textAlign: TextAlign.center,
           ),
+          const SizedBox(height: 4),
+          Text('当前数量', style: TextStyle(fontSize: 12, color: Colors.grey[500])),
         ],
       ),
     );
@@ -547,14 +516,5 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
         ),
       ],
     );
-  }
-
-  Future<void> _incrementQty() async {
-    setState(() => _quantity++);
-    // In production, call API to update quantity
-  }
-
-  Future<void> _decrementQty() async {
-    if (_quantity > 0) setState(() => _quantity--);
   }
 }

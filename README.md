@@ -50,10 +50,32 @@ flutter build apk --release --dart-define=API_BASE_URL=https://your-api/api
 ```bash
 cd web-admin
 npm install
+cp .env.example .env  # 编辑 .env 设置 API_BASE_URL
 npm run dev
 ```
 
 ## 配置说明
 
-- 后端配置：复制 `backend/configs/config.yaml.example` 为 `config.yaml` 并修改（未提交到 Git）
-- 移动端 API 地址：通过 `--dart-define=API_BASE_URL=xxx` 编译时指定
+| 项目 | 配置方式 | 文件位置 |
+|------|----------|----------|
+| 后端 | `config.yaml` | `backend/configs/config.yaml` |
+| 移动端 | `--dart-define=API_BASE_URL=xxx` | 编译时指定 |
+| 管理后台 | `.env` 文件 | `web-admin/.env`（未提交到 Git） |
+
+### 管理后台 API 地址
+
+复制模板文件后修改：
+```bash
+cd web-admin
+cp .env.example .env
+```
+
+`.env` 文件中设置：
+```
+API_BASE_URL=http://your-server:8080/api
+```
+
+生产环境构建：
+```bash
+API_BASE_URL=http://your-server:8080/api npm run build
+```

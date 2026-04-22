@@ -19,6 +19,7 @@ class _ItemEditPageState extends State<ItemEditPage> {
   late TextEditingController _heightCtrl;
   late TextEditingController _imageUrlsCtrl;
   int _quantity = 0;
+  int _originalQuantity = 0;
   bool _loading = false;
   int _changeCount = 0;
   String? _errorMsg;
@@ -42,6 +43,7 @@ class _ItemEditPageState extends State<ItemEditPage> {
       _nameCtrl = TextEditingController(text: widget.item['name']);
       _codeCtrl = TextEditingController(text: widget.item['code'] ?? '');
       _quantity = (widget.item['quantity'] as num?)?.toInt() ?? 0;
+      _originalQuantity = _quantity;
       _weightCtrl = TextEditingController(text: '${(widget.item['weight'] as num?)?.toDouble() ?? 0.0}');
       _lengthCtrl = TextEditingController(text: '${(widget.item['length'] as num?)?.toDouble() ?? 0.0}');
       _widthCtrl = TextEditingController(text: '${(widget.item['width'] as num?)?.toDouble() ?? 0.0}');
@@ -98,6 +100,7 @@ class _ItemEditPageState extends State<ItemEditPage> {
     int count = 0;
     if (_nameCtrl.text != _originalName) count++;
     if (_codeCtrl.text != _originalCode) count++;
+    if (_quantity != _originalQuantity) count++;
     if ((double.tryParse(_weightCtrl.text) ?? 0.0) != _originalWeight) count++;
     if ((double.tryParse(_lengthCtrl.text) ?? 0.0) != _originalLength) count++;
     if ((double.tryParse(_widthCtrl.text) ?? 0.0) != _originalWidth) count++;
