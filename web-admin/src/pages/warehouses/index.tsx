@@ -11,8 +11,7 @@ import {
   deleteWarehouse,
   getTenants,
 } from '@/services/api';
-
-const API_BASE = 'http://localhost:8080/api';
+import { API_BASE } from '@/config';
 
 export default function WarehousesPage() {
   const actionRef = React.useRef<ActionType>();

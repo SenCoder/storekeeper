@@ -3,6 +3,7 @@ import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
 import React, { useEffect, useState, useCallback } from 'react';
 import { Dropdown, message, Select, Space } from 'antd';
 import { LogoutOutlined, UserOutlined } from '@ant-design/icons';
+import { API_BASE } from '@/config';
 
 // Hide tenants route for non-superadmin (runs once at app init)
 export function patchRoutes({ routes }: { routes: any }) {
@@ -113,7 +114,6 @@ function UserDropdown() {
   );
 }
 
-const API_BASE = 'http://localhost:8080/api';
 
 function TenantSelector() {
   const role = localStorage.getItem('role');
@@ -137,7 +137,13 @@ function TenantSelector() {
     }
   }, []);
 
-  useEffect(() => { loadTenants(); }, [loadTenants]);
+  const refreshTenants = useCallback(() => { loadTenants(); }, [loadTenants]);
+
+  useEffect(() => {
+    loadTenants();
+    window.addEventListener('tenantsChanged', refreshTenants);
+    return () => window.removeEventListener('tenantsChanged', refreshTenants);
+  }, [loadTenants, refreshTenants]);
 
   const handleChange = (value: string) => {
     if (value === '_all') {

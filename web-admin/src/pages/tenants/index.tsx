@@ -169,6 +169,7 @@ export default function TenantsPage() {
       await deleteTenant(id);
       message.success('删除成功');
       actionRef.current?.reload();
+      window.dispatchEvent(new CustomEvent('tenantsChanged'));
     } catch (e: any) {
       message.error(e.message || '删除失败');
     }
@@ -187,6 +188,7 @@ export default function TenantsPage() {
       setModalVisible(false);
       form.resetFields();
       actionRef.current?.reload();
+      window.dispatchEvent(new CustomEvent('tenantsChanged'));
     } catch {
       message.error('操作失败');
     }

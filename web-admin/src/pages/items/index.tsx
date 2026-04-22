@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageContainer } from '@ant-design/pro-layout';
 import { ProTable } from '@ant-design/pro-components';
-import { Button, Modal, Form, Input, InputNumber, message, Popconfirm, Tag, Drawer, Descriptions, Timeline, Image, Space, Select } from 'antd';
+import { Button, Modal, Form, Input, InputNumber, message, Popconfirm, Tag, Drawer, Descriptions, Timeline, Image, Space, Select, Typography } from 'antd';
 import { PlusOutlined, EditOutlined, CloudDownloadOutlined, MinusCircleOutlined } from '@ant-design/icons';
 import type { ActionType, ProColumns } from '@ant-design/pro-components';
 import {
@@ -235,6 +235,8 @@ export default function ItemsPage() {
     }
   };
 
+  const { Link } = Typography;
+
   const handleAdd = async () => {
     setEditingId(undefined);
     form.resetFields();
@@ -242,6 +244,14 @@ export default function ItemsPage() {
     await loadWarehouses();
     setModalVisible(true);
   };
+
+  const goToWarehouses = () => {
+    window.location.href = '/warehouses';
+  };
+
+  const warehouseOptions = warehouses.length > 0
+    ? warehouses.map(w => ({ label: w.name, value: w.id }))
+    : [{ label: <div style={{ color: '#999', fontSize: 13, textAlign: 'center', padding: '12px 0' }}>暂无仓库，<Link onClick={goToWarehouses}>去创建仓库 →</Link></div>, value: 0, disabled: true }];
 
   const opTypeMap: Record<string, string> = {
     create: '创建',
@@ -299,7 +309,7 @@ export default function ItemsPage() {
           <Form.Item name="warehouse_id" label="所属仓库" rules={[{ required: true, message: '请选择仓库' }]}>
             <Select
               placeholder="请选择仓库"
-              options={warehouses.map(w => ({ label: w.name, value: w.id }))}
+              options={warehouseOptions}
             />
           </Form.Item>
 
@@ -489,7 +499,7 @@ export default function ItemsPage() {
             <Form.Item name="warehouse_id" label="所属仓库" rules={[{ required: true, message: '请选择仓库' }]}>
               <Select
                 placeholder="请选择仓库"
-                options={warehouses.map(w => ({ label: w.name, value: w.id }))}
+                options={warehouseOptions}
               />
             </Form.Item>
 

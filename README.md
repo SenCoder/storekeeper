@@ -2,6 +2,15 @@
 
 仓库物品管理系统 — 一个完整的全栈解决方案。
 
+## 环境要求
+
+| 工具 | 版本要求 | 当前使用 |
+|------|----------|----------|
+| Go | >= 1.21 | 1.21 |
+| Node.js | >= 18 | 18.20 |
+| Flutter | >= 3.0 | 3.41 |
+| Dart | >= 3.0 | 3.11 |
+
 ## 项目结构
 
 | 目录 | 说明 |
@@ -18,6 +27,11 @@
 cd backend
 cp configs/config.yaml.example configs/config.yaml  # 按需修改配置
 go run cmd/server/main.go
+```
+
+跨平台编译：
+```bash
+GOOS=linux GOARCH=amd64 go build -o storekeeper-backend cmd/server/main.go
 ```
 
 ### 移动端
