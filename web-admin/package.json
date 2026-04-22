@@ -11,6 +11,7 @@
     "@ant-design/icons": "^5.3.0",
     "@ant-design/pro-components": "^2.7.0",
     "@ant-design/pro-layout": "^7.17.0",
+    "@umijs/plugins": "^4.6.47",
     "antd": "^5.15.0",
     "dayjs": "^1.11.0",
     "qrcode.react": "^4.2.0",
