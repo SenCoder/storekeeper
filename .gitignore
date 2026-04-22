@@ -1,0 +1,58 @@
+# macOS
+.DS_Store
+
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+build/
+.pub-cache/
+pubspec.lock
+.metadata
+*.main
+backend-server
+
+# iOS generated files
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+**/android/app/key/
+
+# iOS
+ios/.symlinks/
+ios/Flutter/Flutter.podspec
+ios/Flutter/App.framework/
+ios/Flutter/Generated.xcconfig
+ios/Runner/GeneratedPluginRegistrant.h
+ios/Runner/GeneratedPluginRegistrant.m
+ios/Pods/
+ios/.symlinks/
+
+# Backend
+backend/configs/config.yaml
+
+# Web Admin (Umi cache)
+web-admin/src/.umi/
+web-admin/src/.umi-production/
+web-admin/.umi/
+web-admin/.umi-production/
+web-admin/node_modules/
+web-admin/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Screenshot (optional - can be large images)
+screenshot/
+
+# Design (design files are large, optional)
+design/

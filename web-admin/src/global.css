@@ -1,0 +1,15 @@
+.ant-page-header-heading {
+  display: none !important;
+}
+
+.ant-pro-page-container .ant-pro-page-container-warp-page-header {
+  padding-block-start: 4px !important;
+  padding-block-end: 8px !important;
+  padding-inline-start: 16px !important;
+  padding-inline-end: 16px !important;
+}
+
+.ant-pro-page-container-children-container {
+  padding-block-end: 12px !important;
+  padding-inline: 16px !important;
+}
